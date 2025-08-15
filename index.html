@@ -12,6 +12,7 @@
         margin: 0;
         padding: 0;
         height: 100vh;
+        width: 100%;
         display: flex;
         justify-content: center;
         align-items: flex-end;
@@ -33,27 +34,13 @@
         z-index: 1;
     }
 
-    .controls {
-        position: fixed;
-        right: 12px;
-        bottom: 12px;
-        z-index: 3;
-        display: flex;
-        gap: 8px;
+    /* On mobile, avoid cutting video */
+    @media (max-width: 768px) {
+        video {
+            object-fit: contain;
+            background-color: black; /* fill gaps */
+        }
     }
-
-    .btn-custom {
-        border: 0;
-        padding: 0.6rem 0.9rem;
-        border-radius: 999px;
-        font-weight: 600;
-        background: rgba(0, 0, 0, 0.4);
-        color: #fff;
-        backdrop-filter: blur(6px);
-        cursor: pointer;
-        transition: transform .15s ease, background .2s ease, opacity .2s;
-    }
-    .btn-custom:hover { transform: translateY(-1px); background: rgba(0,0,0,.55); }
 
     .text-container {
         position: relative;
@@ -87,15 +74,15 @@
 <body>
 
 <!-- Video Background -->
-<video autoplay loop controls playsinline id="bgVideo">
+<video id="bgVideo" playsinline loop>
     <source src="kittu-vedioes.mp4" type="video/mp4">
     Your browser does not support the video tag.
 </video>
 
 <!-- Wishes Text -->
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-11 col-sm-10 col-md-8 col-lg-6">
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 w-100">
             <div class="text-container">
                 <p class="quote">Wishing you a day filled with love, joy, and endless smiles</p>
                 <p class="signature">— With Love, Kittu</p>
@@ -104,21 +91,20 @@
     </div>
 </div>
 
-<!-- Controls -->
-
-
-<!-- Fullscreen Script -->
+<!-- Autoplay with sound logic -->
 <script>
-function openFullscreen() {
-    let elem = document.documentElement; // Full page
-    if (elem.requestFullscreen) {
-        elem.requestFullscreen();
-    } else if (elem.webkitRequestFullscreen) { // Safari
-        elem.webkitRequestFullscreen();
-    } else if (elem.msRequestFullscreen) { // IE11
-        elem.msRequestFullscreen();
-    }
-}
+document.addEventListener('DOMContentLoaded', function () {
+    const video = document.getElementById('bgVideo');
+    video.muted = false; // attempt with sound
+
+    // Try autoplay with sound immediately
+    video.play().catch(() => {
+        // If blocked, wait for user interaction
+        document.body.addEventListener('click', () => {
+            video.play();
+        }, { once: true });
+    });
+});
 </script>
 
 <!-- Bootstrap JS -->
