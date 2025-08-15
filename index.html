@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <title>Happy Birthday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
 <style>
     body {
         margin: 0;
@@ -11,7 +15,7 @@
         display: flex;
         justify-content: center;
         align-items: flex-end;
-        background: url('photo.jpg') no-repeat center calc(40%) / cover; /* photo paiki ekkuva */
+        background: url('photo.jpg') no-repeat center calc(40%) / cover;
         padding-bottom: 12vh;
         overflow: hidden;
         font-family: 'Poppins', sans-serif;
@@ -25,7 +29,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        opacity: 0.7; /* Transparent ga kanipinche effect */
+        opacity: 0.7;
         z-index: 1;
     }
 
@@ -37,7 +41,8 @@
         display: flex;
         gap: 8px;
     }
-    .btn {
+
+    .btn-custom {
         border: 0;
         padding: 0.6rem 0.9rem;
         border-radius: 999px;
@@ -48,36 +53,22 @@
         cursor: pointer;
         transition: transform .15s ease, background .2s ease, opacity .2s;
     }
-    .btn:hover { transform: translateY(-1px); background: rgba(0,0,0,.55); }
+    .btn-custom:hover { transform: translateY(-1px); background: rgba(0,0,0,.55); }
 
     .text-container {
         position: relative;
         z-index: 2;
         text-align: center;
         padding: 20px;
-        background: rgba(0, 0, 0, 0.15); /* lighter transparency */
+        background: rgba(0, 0, 0, 0.15);
         border-radius: 15px;
-
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
         box-shadow: 0 6px 24px rgba(0,0,0,0.25);
-        max-width: 720px;
-    }
-
-    .text-container h1 {
-        font-size: 44px;
-        margin-bottom: 20px;
-        animation: glow 2s ease-in-out infinite alternate;
-    }
-
-    .text-container p {
-        font-size: 18px;
-        font-weight: 300;
-        color: rgba(255,255,255,0.92);
     }
 
     .text-container p.quote {
-        font-size: 20px;
+        font-size: clamp(16px, 4vw, 20px);
         font-style: italic;
         line-height: 1.5;
         letter-spacing: 0.2px;
@@ -87,66 +78,50 @@
 
     .text-container p.signature {
         margin-top: 8px;
-        font-size: 16px;
+        font-size: clamp(14px, 3vw, 16px);
         letter-spacing: 0.3px;
         opacity: 0.85;
-    }
-
-    @keyframes glow {
-        from {
-            text-shadow: 0 0 10px #ff00cc, 0 0 20px #ff00cc, 0 0 30px #ff00cc;
-        }
-        to {
-            text-shadow: 0 0 20px #ff66ff, 0 0 30px #ff66ff, 0 0 40px #ff66ff;
-        }
     }
 </style>
 </head>
 <body>
 
-<!-- Video Play -->
-<video controls autoplay loop playsinline id="bgVideo">
+<!-- Video Background -->
+<video autoplay loop controls playsinline id="bgVideo">
     <source src="kittu-vedioes.mp4" type="video/mp4">
     Your browser does not support the video tag.
 </video>
 
 <!-- Wishes Text -->
-    <div class="text-container">
-        <p class="quote">Wishing you a day filled with love, joy, and endless smiles</p>
-        <p class="signature">— With Love, Kittu</p>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-11 col-sm-10 col-md-8 col-lg-6">
+            <div class="text-container">
+                <p class="quote">Wishing you a day filled with love, joy, and endless smiles</p>
+                <p class="signature">— With Love, Kittu</p>
+            </div>
+        </div>
     </div>
+</div>
 
-    
+<!-- Controls -->
 
+
+<!-- Fullscreen Script -->
 <script>
-  const video = document.getElementById('bgVideo');
-  const soundBtn = document.getElementById('soundBtn');
-  const replayBtn = document.getElementById('replayBtn');
-
-  document.addEventListener('DOMContentLoaded', () => {
-    video?.play().catch(() => {});
-  });
-
-  soundBtn?.addEventListener('click', () => {
-    if (!video) return;
-    if (video.muted) {
-      video.muted = false;
-      soundBtn.textContent = '🔇 Mute';
-      soundBtn.setAttribute('aria-pressed', 'true');
-      video.play().catch(() => {});
-    } else {
-      video.muted = true;
-      soundBtn.textContent = '🔈 Unmute';
-      soundBtn.setAttribute('aria-pressed', 'false');
+function openFullscreen() {
+    let elem = document.documentElement; // Full page
+    if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { // Safari
+        elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { // IE11
+        elem.msRequestFullscreen();
     }
-  });
-
-  replayBtn?.addEventListener('click', () => {
-    if (!video) return;
-    video.currentTime = 0;
-    video.play().catch(() => {});
-  });
+}
 </script>
 
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
