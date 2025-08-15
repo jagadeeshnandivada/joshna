@@ -1,26 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        section{
-            width: 100%;
-            height: 100vh;
-            object-fit: cover;
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        background: url('photo.jpg') no-repeat center calc(40%) / cover; /* photo paiki ekkuva */
+        padding-bottom: 12vh;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+        color: white;
+    }
+
+    video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.7; /* Transparent ga kanipinche effect */
+        z-index: 1;
+    }
+
+    .controls {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        z-index: 3;
+        display: flex;
+        gap: 8px;
+    }
+    .btn {
+        border: 0;
+        padding: 0.6rem 0.9rem;
+        border-radius: 999px;
+        font-weight: 600;
+        background: rgba(0, 0, 0, 0.4);
+        color: #fff;
+        backdrop-filter: blur(6px);
+        cursor: pointer;
+        transition: transform .15s ease, background .2s ease, opacity .2s;
+    }
+    .btn:hover { transform: translateY(-1px); background: rgba(0,0,0,.55); }
+
+    .text-container {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.15); /* lighter transparency */
+        border-radius: 15px;
+
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+        max-width: 720px;
+    }
+
+    .text-container h1 {
+        font-size: 44px;
+        margin-bottom: 20px;
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .text-container p {
+        font-size: 18px;
+        font-weight: 300;
+        color: rgba(255,255,255,0.92);
+    }
+
+    .text-container p.quote {
+        font-size: 20px;
+        font-style: italic;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+        text-shadow: 0 2px 12px rgba(0,0,0,0.35), 0 0 10px rgba(255,255,255,0.15);
+        opacity: 0.95;
+    }
+
+    .text-container p.signature {
+        margin-top: 8px;
+        font-size: 16px;
+        letter-spacing: 0.3px;
+        opacity: 0.85;
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 0 0 10px #ff00cc, 0 0 20px #ff00cc, 0 0 30px #ff00cc;
         }
-    </style>
+        to {
+            text-shadow: 0 0 20px #ff66ff, 0 0 30px #ff66ff, 0 0 40px #ff66ff;
+        }
+    }
+</style>
 </head>
 <body>
-    <section class="row">
-       
-        <video class="col-12" src="./assests/kittu's videos.mp4" controls autoplay  loop></video>
-      
-    </section>
+
+<!-- Video Play -->
+<video controls autoplay loop playsinline id="bgVideo">
+    <source src="kittu-vedioes.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<!-- Wishes Text -->
+    <div class="text-container">
+        <p class="quote">Wishing you a day filled with love, joy, and endless smiles</p>
+        <p class="signature">— With Love, Kittu</p>
+    </div>
+
     
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const video = document.getElementById('bgVideo');
+  const soundBtn = document.getElementById('soundBtn');
+  const replayBtn = document.getElementById('replayBtn');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    video?.play().catch(() => {});
+  });
+
+  soundBtn?.addEventListener('click', () => {
+    if (!video) return;
+    if (video.muted) {
+      video.muted = false;
+      soundBtn.textContent = '🔇 Mute';
+      soundBtn.setAttribute('aria-pressed', 'true');
+      video.play().catch(() => {});
+    } else {
+      video.muted = true;
+      soundBtn.textContent = '🔈 Unmute';
+      soundBtn.setAttribute('aria-pressed', 'false');
+    }
+  });
+
+  replayBtn?.addEventListener('click', () => {
+    if (!video) return;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  });
+</script>
 
 </body>
 </html>
